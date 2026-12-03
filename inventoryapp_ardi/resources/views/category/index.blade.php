@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Daftar Kategori - Inventory App')
+@section('title', 'Daftar Kategori - Aplikasi Inventaris')
 
 @section('content')
     <div class="card">
@@ -35,6 +35,7 @@
                             <th style="width: 60px;">No</th>
                             <th>Nama Kategori</th>
                             <th>Deskripsi</th>
+                            <th style="width: 120px;">Produk</th>
                             <th style="width: 170px;">Dibuat Pada</th>
                             <th style="width: 230px;">Aksi</th>
                         </tr>
@@ -45,11 +46,12 @@
                                 <td>{{ $index + 1 }}</td>
                                 <td><strong>{{ $category->name }}</strong></td>
                                 <td>{{ \Illuminate\Support\Str::limit($category->description, 90) }}</td>
+                                <td><span class="badge">{{ $category->products_count ?? 0 }} produk</span></td>
                                 <td>{{ $category->created_at?->format('d M Y H:i') ?? '-' }}</td>
                                 <td>
                                     <div class="actions">
-                                        <a href="{{ route('category.show', $category->id) }}" class="btn btn-info btn-sm">Detail</a>
-                                        <a href="{{ route('category.edit', $category->id) }}" class="btn btn-warning btn-sm">Edit</a>
+                                        <a href="{{ route('category.show', $category->id) }}" class="btn btn-info btn-sm">Rincian</a>
+                                        <a href="{{ route('category.edit', $category->id) }}" class="btn btn-warning btn-sm">Ubah</a>
                                         <form action="{{ route('category.destroy', $category->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus kategori \'{{ addslashes($category->name) }}\'?')">
                                             @csrf
                                             @method('DELETE')

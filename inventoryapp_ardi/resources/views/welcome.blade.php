@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Selamat Datang - Inventory App</title>
+    <title>Selamat Datang - Aplikasi Inventaris</title>
     <style>
         * {
             margin: 0;
@@ -159,11 +159,11 @@
         </div>
 
         <p class="message">
-            Selamat datang di <strong>Inventory App</strong>. Akun Anda telah berhasil didaftarkan. Berikut ringkasan informasi yang Anda berikan:
+            Selamat datang di <strong>Aplikasi Inventaris</strong>. Akun Anda telah berhasil didaftarkan. Berikut ringkasan informasi yang Anda berikan:
         </p>
 
         <div class="info-card">
-            <h3>📋 Detail Pendaftaran</h3>
+            <h3>📋 Rincian Pendaftaran</h3>
 
             <div class="info-row">
                 <span class="info-label">Nama Lengkap</span>
@@ -184,7 +184,7 @@
             <hr class="divider">
 
             <div class="info-row">
-                <span class="info-label">Email</span>
+                <span class="info-label">Surel</span>
                 <span class="info-value">{{ $email }}</span>
             </div>
             <hr class="divider">

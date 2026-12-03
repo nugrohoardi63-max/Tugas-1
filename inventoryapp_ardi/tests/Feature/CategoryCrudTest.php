@@ -3,12 +3,18 @@
 namespace Tests\Feature;
 
 use App\Models\Category;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class CategoryCrudTest extends TestCase
 {
     use RefreshDatabase;
+
+    private function actingAsAdmin(): self
+    {
+        return $this->actingAs(User::factory()->admin()->create());
+    }
 
     public function test_index_displays_categories_list(): void
     {
@@ -17,7 +23,7 @@ class CategoryCrudTest extends TestCase
             'description' => 'Perangkat elektronik kantor dan rumah tangga.',
         ]);
 
-        $response = $this->get('/category');
+        $response = $this->actingAsAdmin()->get('/category');
 
         $response->assertStatus(200);
         $response->assertSee('Daftar Kategori');
@@ -26,7 +32,7 @@ class CategoryCrudTest extends TestCase
 
     public function test_create_displays_form(): void
     {
-        $response = $this->get('/category/create');
+        $response = $this->actingAsAdmin()->get('/category/create');
 
         $response->assertStatus(200);
         $response->assertSee('Tambah Kategori Baru');
@@ -34,7 +40,7 @@ class CategoryCrudTest extends TestCase
 
     public function test_store_creates_category_and_redirects(): void
     {
-        $response = $this->post('/category', [
+        $response = $this->actingAsAdmin()->post('/category', [
             'name'        => 'Alat Tulis',
             'description' => 'Kebutuhan alat tulis kantor sehari-hari.',
         ]);
@@ -49,7 +55,7 @@ class CategoryCrudTest extends TestCase
 
     public function test_store_validates_required_fields(): void
     {
-        $response = $this->from('/category/create')->post('/category', [
+        $response = $this->actingAsAdmin()->from('/category/create')->post('/category', [
             'name'        => '',
             'description' => '',
         ]);
@@ -66,17 +72,17 @@ class CategoryCrudTest extends TestCase
             'description' => 'Meja, kursi, dan lemari penyimpanan.',
         ]);
 
-        $response = $this->get("/category/{$category->id}");
+        $response = $this->actingAsAdmin()->get("/category/{$category->id}");
 
         $response->assertStatus(200);
-        $response->assertSee('Detail Kategori');
+        $response->assertSee('Rincian Kategori');
         $response->assertSee($category->name);
         $response->assertSee($category->description);
     }
 
     public function test_show_returns_404_when_category_not_found(): void
     {
-        $response = $this->get('/category/99999');
+        $response = $this->actingAsAdmin()->get('/category/99999');
 
         $response->assertStatus(404);
     }
@@ -88,10 +94,10 @@ class CategoryCrudTest extends TestCase
             'description' => 'Makanan dan minuman pantry.',
         ]);
 
-        $response = $this->get("/category/{$category->id}/edit");
+        $response = $this->actingAsAdmin()->get("/category/{$category->id}/edit");
 
         $response->assertStatus(200);
-        $response->assertSee('Edit Kategori');
+        $response->assertSee('Ubah Kategori');
         $response->assertSee($category->name);
         $response->assertSee($category->description);
     }
@@ -103,7 +109,7 @@ class CategoryCrudTest extends TestCase
             'description' => 'Deskripsi lama.',
         ]);
 
-        $response = $this->put("/category/{$category->id}", [
+        $response = $this->actingAsAdmin()->put("/category/{$category->id}", [
             'name'        => 'Nama Baru',
             'description' => 'Deskripsi terbaru.',
         ]);
@@ -124,7 +130,7 @@ class CategoryCrudTest extends TestCase
             'description' => 'Kategori sementara untuk pengujian hapus.',
         ]);
 
-        $response = $this->delete("/category/{$category->id}");
+        $response = $this->actingAsAdmin()->delete("/category/{$category->id}");
 
         $response->assertRedirect('/category');
         $response->assertSessionHas('success');

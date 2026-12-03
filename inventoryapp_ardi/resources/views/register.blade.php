@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register - Inventory App</title>
+    <title>Daftar - Aplikasi Inventaris</title>
     <style>
         * {
             margin: 0;
@@ -51,7 +51,6 @@
             font-size: 0.9rem;
         }
 
-        /* Error messages */
         .alert-error {
             background: #fff5f5;
             border: 1px solid #feb2b2;
@@ -165,7 +164,6 @@
             <p class="subtitle">Lengkapi data diri Anda di bawah ini</p>
         </div>
 
-        {{-- Tampilkan error validasi jika ada --}}
         @if ($errors->any())
             <div class="alert-error">
                 <ul>
@@ -176,11 +174,10 @@
             </div>
         @endif
 
-        <form action="{{ route('welcome') }}" method="POST">
+        <form action="{{ route('register.post') }}" method="POST">
             @csrf
 
             <div class="form-row">
-                {{-- Nama Depan --}}
                 <div class="form-group">
                     <label for="first_name">Nama Depan <span class="required">*</span></label>
                     <input
@@ -196,7 +193,6 @@
                     @enderror
                 </div>
 
-                {{-- Nama Belakang --}}
                 <div class="form-group">
                     <label for="last_name">Nama Belakang <span class="required">*</span></label>
                     <input
@@ -213,15 +209,14 @@
                 </div>
             </div>
 
-            {{-- Email --}}
             <div class="form-group">
-                <label for="email">Email <span class="required">*</span></label>
+                <label for="email">Surel <span class="required">*</span></label>
                 <input
                     type="email"
                     id="email"
                     name="email"
                     value="{{ old('email') }}"
-                    placeholder="contoh@email.com"
+                    placeholder="contoh@surel.com"
                     class="{{ $errors->has('email') ? 'error' : '' }}"
                 >
                 @error('email')
@@ -229,7 +224,6 @@
                 @enderror
             </div>
 
-            {{-- Nomor Telepon --}}
             <div class="form-group">
                 <label for="phone">Nomor Telepon</label>
                 <input
@@ -241,7 +235,6 @@
                 >
             </div>
 
-            {{-- Alamat --}}
             <div class="form-group">
                 <label for="address">Alamat</label>
                 <textarea

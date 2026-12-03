@@ -1,12 +1,12 @@
 @extends('layouts.app')
 
-@section('title', 'Edit Kategori - Inventory App')
+@section('title', 'Ubah Kategori - Aplikasi Inventaris')
 
 @section('content')
     <div class="card">
         <div class="card-header">
             <div>
-                <h1 class="card-title">Edit Kategori</h1>
+                <h1 class="card-title">Ubah Kategori</h1>
                 <p class="card-subtitle">Perbarui informasi untuk kategori <strong>{{ $category->name }}</strong>.</p>
             </div>
             <a href="{{ route('category.index') }}" class="btn btn-secondary">&larr; Kembali</a>
@@ -59,7 +59,7 @@
 
             <div class="form-actions">
                 <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
-                <a href="{{ route('category.show', $category->id) }}" class="btn btn-info">Lihat Detail</a>
+                <a href="{{ route('category.show', $category->id) }}" class="btn btn-info">Lihat Rincian</a>
                 <a href="{{ route('category.index') }}" class="btn btn-secondary">Batal</a>
             </div>
         </form>

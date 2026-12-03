@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Tambah Kategori - Inventory App')
+@section('title', 'Tambah Kategori - Aplikasi Inventaris')
 
 @section('content')
     <div class="card">

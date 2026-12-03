@@ -7,27 +7,18 @@ use Illuminate\Http\Request;
 
 class CategoryController extends Controller
 {
-    /**
-     * Menampilkan daftar semua data Category.
-     */
     public function index()
     {
-        $categories = Category::latest()->get();
+        $categories = Category::withCount('products')->latest()->get();
 
         return view('category.index', compact('categories'));
     }
 
-    /**
-     * Menampilkan form untuk membuat data Category baru.
-     */
     public function create()
     {
         return view('category.create');
     }
 
-    /**
-     * Menyimpan data Category baru ke tabel categories.
-     */
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -46,19 +37,13 @@ class CategoryController extends Controller
             ->with('success', 'Kategori berhasil ditambahkan.');
     }
 
-    /**
-     * Menampilkan detail data Category berdasarkan id.
-     */
     public function show(string $id)
     {
-        $category = Category::findOrFail($id);
+        $category = Category::with(['products' => fn ($query) => $query->latest()])->findOrFail($id);
 
         return view('category.show', compact('category'));
     }
 
-    /**
-     * Menampilkan form edit untuk data Category berdasarkan id.
-     */
     public function edit(string $id)
     {
         $category = Category::findOrFail($id);
@@ -66,9 +51,6 @@ class CategoryController extends Controller
         return view('category.edit', compact('category'));
     }
 
-    /**
-     * Menyimpan perubahan data Category berdasarkan id.
-     */
     public function update(Request $request, string $id)
     {
         $category = Category::findOrFail($id);
@@ -89,9 +71,6 @@ class CategoryController extends Controller
             ->with('success', 'Kategori berhasil diperbarui.');
     }
 
-    /**
-     * Menghapus data Category berdasarkan id.
-     */
     public function destroy(string $id)
     {
         $category = Category::findOrFail($id);
